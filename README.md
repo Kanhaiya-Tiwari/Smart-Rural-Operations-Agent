@@ -137,7 +137,7 @@ ArgoCD will automatically synchronize the state of the cluster with the manifest
 ---
 
 ## 🛡️ CI/CD & DevSecOps
-Every push to the `main` branch triggers a comprehensive security-focused pipeline:
+The pipeline workflow on this branch is configured for pushes to `kanha`, not `main`. Check the workflow on the target branch for its active triggers. The pipeline includes:
 1.  **SAST**: Bandit (Python), Gitleaks (Secrets), Shellcheck (Scripts).
 2.  **SCA**: Snyk dependency scanning.
 3.  **Container Security**: Hadolint (Dockerfile) & Trivy (Image scanning).
