@@ -107,7 +107,9 @@ cp backend/.env.example backend/.env
 # Spin up the stack
 docker compose up -d --build
 
-# Run Frontend
+# Optional: run the Vite frontend locally for development.
+# Stop the Compose frontend first because both use port 8080.
+docker compose stop frontend
 npm install
 npm run dev
 ```
