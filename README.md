@@ -31,7 +31,7 @@ SROA is not just a dashboard; it's an intelligent ecosystem:
 
 1.  **User Onboarding**: Farmers register and set up a **Location-Aware Profile**, specifying their primary crops and notification preferences.
 2.  **Data Ingestion**: The system pulls live data from **OpenWeather** (for meteorological tracking) and **AGMARKNET** (for real-time Mandi price monitoring).
-3.  **AI Intelligence (The Agent)**: An AI Agent service powered by **LangChain** and **Ollama** analyzes the combined weather and market data. It provides personalized crop recommendations, risk warnings (e.g., impending frost or price drops), and harvest timing advice.
+3.  **AI Intelligence (The Agent)**: An AI Agent service using **Google Gemini**, with **OpenRouter** as a fallback when configured, analyzes the combined weather and market data. It provides personalized crop recommendations, risk warnings (e.g., impending frost or price drops), and harvest timing advice.
 4.  **Notification Engine**: Insights are pushed through a **Kafka-backed** notification service, ensuring farmers receive critical alerts in real-time.
 5.  **Stunning UI**: A mobile-first React frontend built with **Vite**, **Tailwind CSS**, and **Framer Motion** ensures the data is accessible and easy to understand.
 
@@ -61,7 +61,7 @@ graph LR
         DB[(PostgreSQL)]
         Cache[(Redis)]
         MQ[(Kafka)]
-        LLM[Ollama Agent]
+        LLM[Gemini / OpenRouter]
     end
     
     UI --> Ingress
@@ -78,10 +78,10 @@ graph LR
 ## 🧰 Technology Stack
 
 -   **Frontend**: React 18, Vite 5, TypeScript, Tailwind CSS, Framer Motion, TanStack Query.
--   **Backend**: Python 3.11, FastAPI (Microservices), LangChain.
+-   **Backend**: Python 3.11, FastAPI (Microservices).
 -   **Database**: PostgreSQL (Relational), Redis (Caching).
 -   **Messaging**: Apache Kafka (Event-driven architecture).
--   **AI Engine**: Ollama (Local LLM Execution).
+-   **AI Providers**: Google Gemini and OpenRouter (configured via API keys).
 -   **DevOps & Cloud**:
     -   **Containerization**: Docker & Docker Compose.
     -   **Infrastructure**: AWS EKS (Elastic Kubernetes Service), VPC, IAM.
