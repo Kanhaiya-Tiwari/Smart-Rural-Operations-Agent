@@ -103,6 +103,9 @@ cd Smart-Rural-Operations-Agent
 
 # Setup Environment Variables
 cp backend/.env.example backend/.env
+# Edit backend/.env to set OPENWEATHER_API_KEY and AGMARKNET_API_KEY
+# for live data, and GEMINI_API_KEY for AI features. You can also add
+# OPENROUTER_API_KEY as an AI fallback. Keep these values private.
 
 # Spin up the stack
 docker compose up -d --build
